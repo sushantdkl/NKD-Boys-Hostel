@@ -10,6 +10,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Prisma emits this client; it is not ours to lint or fix.
+    "lib/generated/**",
   ]),
 ]);
 

@@ -2,24 +2,48 @@
   "name": "nkd-hostel-website",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "build": "prisma generate && next build",
+    "dev": "next dev -p 3000",
+    "lint": "eslint",
     "start": "next start",
-    "lint": "eslint"
+    "test": "cross-env TSX_TSCONFIG_PATH=jsconfig.json node --import tsx --test \"lib/**/*.test.js\"",
+    "db:deploy": "prisma migrate deploy",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:reset": "prisma migrate reset --force",
+    "db:reset-admin": "tsx prisma/reset-admin.mts",
+    "db:seed": "tsx prisma/seed.mts",
+    "db:studio": "prisma studio",
+    "db:verify": "tsx prisma/verify-invariants.mts",
+    "db:verify-admin": "cross-env TSX_TSCONFIG_PATH=jsconfig.json node --conditions=react-server --import tsx prisma/verify-admin.mts",
+    "db:verify-admission": "cross-env TSX_TSCONFIG_PATH=jsconfig.json node --conditions=react-server --import tsx prisma/verify-admission.mts",
+    "db:verify-attendance": "cross-env TSX_TSCONFIG_PATH=jsconfig.json node --conditions=react-server --import tsx prisma/verify-attendance.mts",
+    "db:verify-billing": "cross-env TSX_TSCONFIG_PATH=jsconfig.json node --conditions=react-server --import tsx prisma/verify-billing.mts",
+    "db:verify-operations": "cross-env TSX_TSCONFIG_PATH=jsconfig.json node --conditions=react-server --import tsx prisma/verify-operations.mts",
+    "db:verify-permissions": "cross-env TSX_TSCONFIG_PATH=jsconfig.json node --conditions=react-server --import tsx prisma/verify-permissions.mts",
+    "db:whoami": "tsx prisma/whoami.mts"
   },
   "dependencies": {
+    "@node-rs/argon2": "^2.1.0",
+    "@prisma/adapter-pg": "^7.9.1",
+    "@prisma/client": "^7.9.1",
+    "dotenv": "^17.4.2",
     "framer-motion": "^12.38.0",
     "next": "16.3.1",
     "react": "19.2.8",
     "react-dom": "19.2.8",
-    "chart.js": "^4.4.0",
-    "react-chartjs-2": "^5.2.0"
+    "server-only": "^0.0.1",
+    "zod": "^4.4.3"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
+    "cross-env": "^10.1.0",
     "eslint": "^9",
     "eslint-config-next": "16.3.1",
-    "tailwindcss": "^4"
+    "prisma": "^7.9.1",
+    "tailwindcss": "^4",
+    "tsx": "^4.23.12"
   }
 }

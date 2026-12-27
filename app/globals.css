@@ -1,211 +1,1000 @@
 @import "tailwindcss";
 
-/* ===== HEAN Admin External CSS Replacement ===== */
-/* This replaces the external app-BiHYB7jY.css from Laravel */
+/* ==========================================================================
+   NKD BOYS HOSTEL — DESIGN SYSTEM
+   One token layer, two surfaces:
+     :root                → public marketing site (cream paper / forest)
+     [data-scope="admin"] → management console (neutral zinc monochrome)
+   Each has a light and a dark theme, switched by a `.dark` class on <html>.
+   Light is the default; the console header carries the toggle.
+   ========================================================================== */
 
-/* Font Awesome CDN is loaded in layout.jsx <head> */
+@custom-variant dark (&:where(.dark, .dark *));
 
-/* ===== Admin Panel Base Styles ===== */
-.dashboard-body { cursor: default !important; font-family: 'Inter', 'Nunito', sans-serif; }
-.dashboard-body * { cursor: default; }
-.sidebar .nav-item,
-.sidebar .logout button,
-.btn, a, button, [role="button"] { cursor: pointer !important; }
+/* --------------------------------------------------------------------------
+   1. Static theme — fonts, radii, brand ramps, shadows
+   -------------------------------------------------------------------------- */
+@theme {
+  --font-display: "Playfair Display", ui-serif, Georgia, Cambria, serif;
+  --font-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-np: "Noto Sans Devanagari", "Plus Jakarta Sans", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
-/* Sidebar */
-.sidebar {
-  position: fixed; top: 0; left: 0; bottom: 0;
-  width: 240px; background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
-  color: #fff; z-index: 100; display: flex; flex-direction: column;
-  transition: transform 0.3s ease, width 0.3s ease;
-  overflow-y: auto; overflow-x: hidden;
-  box-shadow: 4px 0 20px rgba(0,0,0,0.1);
-}
-.sidebar.closed { transform: translateX(-240px); }
-.sidebar-header {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 16px 18px; border-bottom: 1px solid rgba(255,255,255,0.08);
-}
-.sidebar-header .brand img { height: 40px; }
-.sidebar-toggle-btn {
-  background: rgba(255,255,255,0.1); border: none; color: #fff;
-  width: 32px; height: 32px; border-radius: 8px;
-  display: flex; align-items: center; justify-content: center;
-  cursor: pointer !important; transition: 0.2s;
-}
-.sidebar-toggle-btn:hover { background: rgba(255,255,255,0.15); }
+  /* Forest — NKD primary in light mode */
+  --color-forest-50: #eef5f1;
+  --color-forest-100: #d3e6dc;
+  --color-forest-200: #a7ccb9;
+  --color-forest-300: #6fa78d;
+  --color-forest-400: #3f7f65;
+  --color-forest-500: #1b4d3e;
+  --color-forest-600: #164033;
+  --color-forest-700: #113228;
+  --color-forest-800: #0c241d;
+  --color-forest-900: #071613;
 
-/* Sidebar Nav */
-.nav-section {
-  padding: 16px 18px 6px; font-size: 0.6rem; font-weight: 700;
-  text-transform: uppercase; letter-spacing: 0.12em; color: #64748b;
-}
-.nav-item {
-  display: flex; align-items: center; gap: 12px;
-  padding: 10px 18px; font-size: 0.85rem; font-weight: 500;
-  color: #94a3b8; text-decoration: none; transition: 0.2s;
-  border-left: 3px solid transparent;
-}
-.nav-item:hover { background: rgba(255,255,255,0.05); color: #e2e8f0; }
-.nav-item.active {
-  background: rgba(14,165,233,0.1); color: #38bdf8;
-  border-left-color: #0EA5E9; font-weight: 600;
-}
-.nav-item i { width: 20px; text-align: center; font-size: 0.9rem; }
-.logout { margin-top: auto; padding: 12px 0; border-top: 1px solid rgba(255,255,255,0.08); }
+  /* Brass / gold — NKD accent in light, primary in dark */
+  --color-brass-50: #fbf6e9;
+  --color-brass-100: #f4e7c4;
+  --color-brass-200: #e8d3a4;
+  --color-brass-300: #d9b45b;
+  --color-brass-400: #c9a24b;
+  --color-brass-500: #a9762f;
+  --color-brass-600: #8a5f26;
+  --color-brass-700: #6b481d;
 
-/* Main Content */
-.main-content {
-  margin-left: 240px; padding: 20px 28px; min-height: 100vh;
-  background: #f1f5f9; transition: margin-left 0.3s ease;
-}
-.sidebar.closed ~ .main-content { margin-left: 0; }
+  /* Cream paper */
+  --color-cream-50: #fffdf8;
+  --color-cream-100: #f9f4ea;
+  --color-cream-200: #f0e8d7;
+  --color-cream-300: #e1d6c0;
 
-/* Topbar */
-.topbar {
-  display: flex; justify-content: space-between; align-items: center;
-  flex-wrap: wrap; margin-bottom: 24px;
-}
-.topbar .left-section { display: flex; align-items: center; gap: 20px; }
-.page-title { font-size: 1.2rem; font-weight: 700; color: #0f172a; }
-.user-info { display: flex; align-items: center; gap: 10px; }
-.user-info .name { font-weight: 600; font-size: 0.85rem; color: #0f172a; }
-.user-info .role {
-  font-size: 0.65rem; font-weight: 500; color: #64748b;
-  background: #f1f5f9; padding: 2px 10px; border-radius: 50px;
-}
-.user-info .avatar {
-  width: 36px; height: 36px; border-radius: 50%;
-  background: linear-gradient(135deg, #0EA5E9, #3B82F6);
-  color: #fff; display: flex; align-items: center; justify-content: center;
-  font-weight: 700; font-size: 0.85rem;
+  --radius-card: 1rem;
+  --radius-panel: 1.75rem;
+
+  --shadow-soft: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px -12px rgb(15 23 42 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(15 23 42 / 0.05), 0 18px 40px -16px rgb(15 23 42 / 0.22);
+  --shadow-glow: 0 20px 60px -20px rgb(27 77 62 / 0.45);
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Language Switcher */
-.language-switcher { display: flex; gap: 10px; align-items: center; margin-right: 20px; }
-.language-switcher a { text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: color 0.2s; }
-.language-switcher a:hover { opacity: 0.7; }
-.language-switcher .divider { color: #e2e8f0; }
+/* --------------------------------------------------------------------------
+   2. Semantic tokens — resolved at use-site so nested scopes can re-theme
+   -------------------------------------------------------------------------- */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-alt: var(--bg-alt);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-soft: var(--brand-soft);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-2: var(--accent-2);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-violet: var(--violet);
+  --color-violet-soft: var(--violet-soft);
 
-/* Tables */
-.table-container {
-  background: #fff; border-radius: 12px; overflow: hidden;
-  border: 1px solid #e2e8f0; margin-bottom: 20px;
-}
-.table-container table { width: 100%; border-collapse: collapse; }
-.table-container thead th {
-  background: #f8fafc; padding: 12px 16px; text-align: left;
-  font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
-  letter-spacing: 0.05em; color: #64748b; border-bottom: 1.5px solid #e2e8f0;
-}
-.table-container tbody td {
-  padding: 12px 16px; font-size: 0.85rem; color: #1e293b;
-  border-bottom: 1px solid #f1f5f9;
-}
-.table-container tbody tr:hover { background: #f8fafc; }
-
-/* Forms */
-.dashboard-form { background: #fff; padding: 24px; border-radius: 12px; border: 1px solid #e2e8f0; }
-.form-group { margin-bottom: 16px; }
-.form-group label {
-  display: block; font-size: 0.8rem; font-weight: 600;
-  color: #334155; margin-bottom: 6px;
-}
-.form-group input, .form-group select, .form-group textarea {
-  width: 100%; padding: 10px 14px; border: 1.5px solid #e2e8f0;
-  border-radius: 8px; font-size: 0.9rem; transition: 0.2s;
-  font-family: inherit; background: #fff;
-}
-.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
-  border-color: #0EA5E9; outline: none;
-  box-shadow: 0 0 0 3px rgba(14,165,233,0.1);
-}
-
-/* Buttons */
-.btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px;
-  border-radius: 8px; font-weight: 600; font-size: 0.85rem; border: none;
-  text-decoration: none; transition: 0.3s; cursor: pointer !important; }
-.btn-primary { background: linear-gradient(135deg, #0EA5E9, #3B82F6); color: #fff;
-  box-shadow: 0 4px 15px rgba(14,165,233,0.3); }
-.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(14,165,233,0.4); }
-
-/* Stat Cards */
-.stat-card {
-  background: #fff; border-radius: 12px; padding: 20px;
-  border: 1px solid #e2e8f0; text-align: center;
-}
-.stat-card .num { font-size: 2rem; font-weight: 800; color: #0f172a; }
-.stat-card .label {
-  font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em;
-  color: #64748b; font-weight: 600; margin-top: 4px;
+  /* saturated KPI tile fills (console only) */
+  --color-tile-blue: var(--tile-blue);
+  --color-tile-green: var(--tile-green);
+  --color-tile-amber: var(--tile-amber);
+  --color-tile-purple: var(--tile-purple);
+  --color-tile-red: var(--tile-red);
 }
 
-/* Pagination */
-.pagination-wrapper .pagination {
-  display: flex; gap: 6px; list-style: none; padding: 0; margin: 0;
-  flex-wrap: wrap; justify-content: center;
-}
-.pagination-wrapper .pagination .page-item .page-link {
-  padding: 8px 14px; border: 1.5px solid #e2e8f0; border-radius: 8px;
-  color: #1e293b; text-decoration: none; transition: 0.2s;
-  font-weight: 500; font-size: 0.9rem; background: #fff;
-}
-.pagination-wrapper .pagination .page-item .page-link:hover {
-  background: #f1f5f9; border-color: #0EA5E9;
-}
-.pagination-wrapper .pagination .page-item.active .page-link {
-  background: linear-gradient(135deg, #0EA5E9, #3B82F6);
-  border-color: #0EA5E9; color: #fff;
-}
-.pagination-wrapper .pagination .page-item.disabled .page-link {
-  opacity: 0.5; cursor: not-allowed;
+/* ---- Public site · light --------------------------------------------------
+   Warm cream paper, deep forest primary, brass accent.
+   Inherited from the original light landing page, re-tokenised. */
+:root {
+  color-scheme: light;
+
+  --bg: #f7f2e8;
+  --bg-alt: #f0e8d7;
+  --surface: #fffdf8;
+  --surface-2: #f6efe1;
+  --surface-3: #ece2ce;
+  --line: #e1d6c0;
+  --line-strong: #cdbb9c;
+  --ink: #16211c;
+  --ink-2: #2c3b33;
+  --muted: #5a6b61;
+  --faint: #8b998f;
+
+  --brand: #1b4d3e;
+  --brand-hover: #123528;
+  --brand-ink: #fffdf8;
+  --brand-soft: #e2ede7;
+
+  --accent: #a9762f;
+  --accent-soft: #f4e7c4;
+  --accent-2: #2f7d6b;
+
+  --ok: #15803d;
+  --ok-soft: #dcfce7;
+  --warn: #b45309;
+  --warn-soft: #fef3c7;
+  --bad: #b91c1c;
+  --bad-soft: #fee2e2;
+  --info: #0369a1;
+  --info-soft: #e0f2fe;
+  --violet: #6d28d9;
+  --violet-soft: #ede9fe;
+
+  --ring: color-mix(in oklab, var(--brand) 35%, transparent);
+  --hero-veil: radial-gradient(
+      ellipse 90% 60% at 12% 0%,
+      color-mix(in oklab, var(--accent-soft) 85%, transparent) 0%,
+      transparent 55%
+    ),
+    radial-gradient(ellipse 70% 55% at 88% 18%, color-mix(in oklab, var(--brand-soft) 90%, transparent) 0%, transparent 52%);
+  --particle: 169 118 47;
 }
 
-/* Admin Footer */
-.admin-footer {
-  text-align: center; padding: 1.5rem 2rem; color: #6a7e96;
-  font-size: 0.85rem; border-top: 1px solid #e2e8f0;
-  background: white; margin-top: 2rem; border-radius: 16px 16px 0 0;
-}
-.admin-footer a { color: #1e5f8e; text-decoration: none; font-weight: 600; transition: 0.3s; }
-.admin-footer a:hover { color: #0EA5E9; text-decoration: underline; }
-.admin-footer .brand-line { margin-bottom: 4px; color: #0b2b4a; font-weight: 600; }
-.admin-footer .brand-line span { color: #6a7e96; font-weight: 300; }
-.admin-footer .tech-partner { font-size: 0.75rem; color: #9aaec5; }
-.admin-footer .tech-partner a { color: #1e5f8e; font-weight: 600; }
-.admin-footer .tech-partner a:hover { color: #0EA5E9; }
-.admin-footer .copyright { font-size: 0.65rem; color: #b0c4d8; margin-top: 8px; }
+/* ---- Public site · dark ---------------------------------------------------
+   Near-black lacquer, gold primary, teal secondary. */
+.dark {
+  color-scheme: dark;
 
-/* Stat card hover effect */
-.stat-card-hover:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(0,0,0,0.08) !important;
-  transition: 0.2s ease;
-}
-.stat-card-hover { transition: 0.2s ease; }
+  --bg: #080c0a;
+  --bg-alt: #0b120e;
+  --surface: #101713;
+  --surface-2: #16201a;
+  --surface-3: #1d2a22;
+  --line: #26332b;
+  --line-strong: #38493d;
+  --ink: #f1ede3;
+  --ink-2: #ddd7c9;
+  --muted: #96a49c;
+  --faint: #6d7a72;
 
-/* Dashboard responsive */
-@media (max-width: 768px) {
-  .sidebar { transform: translateX(-240px); }
-  .sidebar.open { transform: translateX(0); }
-  .main-content { margin-left: 0; padding: 16px; }
-  .dashboard-charts-grid { grid-template-columns: 1fr !important; }
-  .dashboard-recents-grid { grid-template-columns: 1fr !important; }
+  --brand: #d9b45b;
+  --brand-hover: #f0ce7e;
+  --brand-ink: #0a0f0c;
+  --brand-soft: #241d0e;
+
+  --accent: #e8c878;
+  --accent-soft: #2a2312;
+  --accent-2: #3dbfa8;
+
+  --ok: #4ade80;
+  --ok-soft: #0d2818;
+  --warn: #fbbf24;
+  --warn-soft: #2a1f05;
+  --bad: #f87171;
+  --bad-soft: #2c1113;
+  --info: #38bdf8;
+  --info-soft: #06263a;
+  --violet: #a78bfa;
+  --violet-soft: #1e173a;
+
+  --ring: color-mix(in oklab, var(--brand) 45%, transparent);
+  --hero-veil: radial-gradient(ellipse 100% 80% at 50% -10%, rgb(217 180 91 / 0.16) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 60% at 82% 62%, rgb(61 191 168 / 0.13) 0%, transparent 55%);
+  --particle: 217 180 91;
 }
-@media (min-width: 640px) {
-  .dashboard-recents-grid { grid-template-columns: 1fr 1fr !important; }
+
+/* ---- Admin console -------------------------------------------------------
+   Neutral / zinc monochrome. Near-black primary actions, white cards, light
+   grey fills, 1px hairlines. Colour is reserved for meaning only: KPI icon
+   tiles, status dots and badges. The public site keeps its own cream/forest
+   palette above — these values only apply inside [data-scope="admin"]. */
+[data-scope="admin"] {
+  --bg: #ffffff;
+  --bg-alt: #fafafa;
+  --surface: #ffffff;
+  --surface-2: #f4f4f5;
+  --surface-3: #e4e4e7;
+  --line: #e4e4e7;
+  --line-strong: #d4d4d8;
+  --ink: #09090b;
+  --ink-2: #18181b;
+  --muted: #71717a;
+  --faint: #a1a1aa;
+
+  /* primary action = near black, per the reference design */
+  --brand: #18181b;
+  --brand-hover: #09090b;
+  --brand-ink: #fafafa;
+  --brand-soft: #f4f4f5;
+
+  --accent: #2563eb;
+  --accent-soft: #dbeafe;
+  --accent-2: #0d9488;
+
+  --ok: #16a34a;
+  --ok-soft: #dcfce7;
+  --warn: #ca8a04;
+  --warn-soft: #fef9c3;
+  --bad: #dc2626;
+  --bad-soft: #fee2e2;
+  --info: #2563eb;
+  --info-soft: #dbeafe;
+  --violet: #9333ea;
+  --violet-soft: #f3e8ff;
+
+  /* saturated fills for KPI tiles + brand marks */
+  --tile-blue: #3b82f6;
+  --tile-green: #22c55e;
+  --tile-amber: #eab308;
+  --tile-purple: #a855f7;
+  --tile-red: #ef4444;
+
+  --ring: rgb(24 24 27 / 0.12);
+
+  /* sidebar is light in this design, not dark */
+  --nav-bg: #fafafa;
+  --nav-ink: #3f3f46;
+  --nav-ink-hover: #09090b;
+  --nav-active: #09090b;
+  --nav-active-bg: #f0f0f1;
+  --nav-line: #e4e4e7;
+  --nav-section: #a1a1aa;
 }
+
+/* ---- Admin console · dark ------------------------------------------------
+   Same monochrome logic inverted: near-black canvas, elevated zinc cards,
+   and the primary action flips to near-white so it stays the loudest thing
+   on the screen. Semantic colours are lightened for contrast on dark. */
+.dark [data-scope="admin"] {
+  --bg: #09090b;
+  --bg-alt: #121214;
+  --surface: #18181b;
+  --surface-2: #27272a;
+  --surface-3: #3f3f46;
+  --line: #27272a;
+  --line-strong: #3f3f46;
+  --ink: #fafafa;
+  --ink-2: #e4e4e7;
+  --muted: #a1a1aa;
+  --faint: #71717a;
+
+  --brand: #fafafa;
+  --brand-hover: #ffffff;
+  --brand-ink: #18181b;
+  --brand-soft: #27272a;
+
+  --accent: #60a5fa;
+  --accent-soft: #1e293b;
+  --accent-2: #2dd4bf;
+
+  --ok: #4ade80;
+  --ok-soft: #14311f;
+  --warn: #fbbf24;
+  --warn-soft: #332711;
+  --bad: #f87171;
+  --bad-soft: #3a1717;
+  --info: #60a5fa;
+  --info-soft: #1c2c47;
+  --violet: #c084fc;
+  --violet-soft: #2e1d40;
+
+  --tile-blue: #3b82f6;
+  --tile-green: #22c55e;
+  --tile-amber: #eab308;
+  --tile-purple: #a855f7;
+  --tile-red: #ef4444;
+
+  --ring: rgb(250 250 250 / 0.16);
+
+  --nav-bg: #0c0c0e;
+  --nav-ink: #a1a1aa;
+  --nav-ink-hover: #fafafa;
+  --nav-active: #fafafa;
+  --nav-active-bg: #1f1f23;
+  --nav-line: #27272a;
+  --nav-section: #71717a;
+}
+
+/* --------------------------------------------------------------------------
+   3. Base
+   -------------------------------------------------------------------------- */
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "ss01";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--brand);
+    color: var(--brand-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    text-wrap: balance;
+  }
+
+  /* Native controls follow the active theme */
+  input, select, textarea, button {
+    font: inherit;
+    color: inherit;
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator,
+  input[type="month"]::-webkit-calendar-picker-indicator,
+  input[type="time"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+  }
+  .dark input[type="date"]::-webkit-calendar-picker-indicator,
+  .dark input[type="month"]::-webkit-calendar-picker-indicator,
+  .dark input[type="time"]::-webkit-calendar-picker-indicator {
+    filter: invert(1) opacity(0.7);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. Utilities
+   -------------------------------------------------------------------------- */
+@utility font-np {
+  font-family: var(--font-np);
+}
+
+@utility text-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+@utility eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+@utility hero-veil {
+  background-image: var(--hero-veil);
+}
+
+@utility glass {
+  background: color-mix(in oklab, var(--surface) 72%, transparent);
+  backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid color-mix(in oklab, var(--line) 70%, transparent);
+}
+
+@utility tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+/* --------------------------------------------------------------------------
+   5. Admin console shell
+
+   The rail is a THREE-state control, and each state is driven by data
+   attributes on `.adm-shell` rather than by JS-computed widths:
+
+     desktop expanded  → --nav-w: 268px, labels visible
+     desktop rail      → --nav-w: 76px, icons only, labels tooltipped
+     mobile            → off-canvas drawer, always full width when open
+
+   The off-canvas transform is scoped to the mobile media query on purpose.
+   Applying it at every width is what made the sidebar disappear on desktop
+   while the content stayed shifted by its margin.
+   -------------------------------------------------------------------------- */
+.adm-shell {
+  --nav-w: 292px;
+  --nav-rail: 76px;
+  --topbar-h: 56px;
+  min-height: 100vh;
+  background: var(--bg-alt);
+  color: var(--ink);
+}
+:root[data-rail="1"] .adm-shell { --nav-w: var(--nav-rail); }
+
+.adm-nav {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--nav-w);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  background: var(--nav-bg);
+  border-right: 1px solid var(--nav-line);
+  transition: width 0.26s var(--ease-out-quint), transform 0.28s var(--ease-out-quint);
+}
+
+.adm-nav-scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  padding: 6px 12px 18px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+.adm-nav-scroll::-webkit-scrollbar { width: 6px; }
+.adm-nav-scroll::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 99px;
+}
+
+.adm-nav-section {
+  padding: 16px 10px 6px;
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--nav-section);
+  white-space: nowrap;
+}
+
+/* Top-level row — either a link or a group toggle */
+.adm-nav-item {
+  position: relative;
+  display: flex;
+  width: 100%;
+  /* A flex child defaults to min-width:auto, which pins the row at its longest
+     module name and shoves the expand chevron off the rail. */
+  min-width: 0;
+  align-items: center;
+  gap: 11px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--nav-ink);
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.14s, color 0.14s;
+}
+.adm-nav-item:hover {
+  background: var(--nav-active-bg);
+  color: var(--nav-ink-hover);
+}
+.adm-nav-item[data-active="true"] {
+  background: var(--nav-active-bg);
+  color: var(--nav-active);
+  font-weight: 650;
+}
+/* Active marker — a short bar bled off the left edge of the row. */
+.adm-nav-item[data-active="true"]::before {
+  content: "";
+  position: absolute;
+  left: -12px;
+  top: 50%;
+  height: 18px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--nav-active);
+  transform: translateY(-50%);
+}
+.adm-nav-item[data-disabled="true"] {
+  color: var(--faint);
+  cursor: not-allowed;
+}
+.adm-nav-item[data-disabled="true"]:hover { background: transparent; color: var(--faint); }
+.adm-nav-item > i:first-child {
+  width: 18px;
+  text-align: center;
+  font-size: 0.875rem;
+  flex: none;
+}
+.adm-nav-count {
+  margin-left: auto;
+  min-width: 20px;
+  border-radius: 999px;
+  padding: 1px 6px;
+  text-align: center;
+  font-size: 0.625rem;
+  font-weight: 700;
+  color: var(--muted);
+  background: color-mix(in oklab, var(--surface-3) 60%, transparent);
+}
+.adm-nav-chev {
+  font-size: 0.5625rem;
+  color: var(--faint);
+  transition: transform 0.2s var(--ease-out-quint);
+}
+.adm-nav-item[data-expanded="true"] .adm-nav-chev { transform: rotate(90deg); }
+
+/* Nested child links — indented, no icon, per the reference design */
+.adm-nav-sub {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.24s var(--ease-out-quint);
+}
+.adm-nav-sub[data-open="true"] { grid-template-rows: 1fr; }
+.adm-nav-sub > div { overflow: hidden; }
+/* Hairline spine so children read as a branch of the row above them. */
+.adm-nav-sub > div > div {
+  margin: 2px 0 4px 19px;
+  padding-left: 9px;
+  border-left: 1px solid var(--nav-line);
+}
+
+.adm-nav-child {
+  display: block;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 0.78125rem;
+  font-weight: 450;
+  color: var(--nav-ink);
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background 0.14s, color 0.14s;
+}
+.adm-nav-child:hover { background: var(--nav-active-bg); color: var(--nav-ink-hover); }
+.adm-nav-child[data-active="true"] {
+  background: var(--nav-active-bg);
+  color: var(--nav-active);
+  font-weight: 650;
+}
+.adm-nav-child[data-disabled="true"] { color: var(--faint); cursor: not-allowed; }
+.adm-nav-child[data-disabled="true"]:hover { background: transparent; }
+
+/* ---- Rail (collapsed) state ---------------------------------------------
+   Everything but the icon is hidden rather than unmounted, so collapsing
+   never remounts the nav or loses which group was expanded. */
 @media (min-width: 1024px) {
-  .dashboard-recents-grid { grid-template-columns: 1fr 1fr 1fr !important; }
+  :root[data-rail="1"] .adm-nav-label,
+  :root[data-rail="1"] .adm-nav-count,
+  :root[data-rail="1"] .adm-nav-chev,
+  :root[data-rail="1"] .adm-nav-sub,
+  :root[data-rail="1"] .adm-rail-hide,
+  :root[data-rail="1"] .adm-nav-chevbtn {
+    display: none;
+  }
+  :root[data-rail="1"] .adm-nav-section {
+    height: 1px;
+    margin: 12px 10px 8px;
+    padding: 0;
+    overflow: hidden;
+    color: transparent;
+    background: var(--nav-line);
+  }
+  :root[data-rail="1"] .adm-nav-item {
+    justify-content: center;
+    padding-inline: 0;
+  }
+  :root[data-rail="1"] .adm-nav-row { gap: 0; }
+  :root[data-rail="1"] .adm-nav-brand,
+  :root[data-rail="1"] .adm-nav-foot {
+    justify-content: center;
+    padding-inline: 8px;
+  }
 }
 
-/* ===== HEAN Public Website Styles ===== */
-/* These styles support the public website pages */
-
-/* Lightbox */
-#lightbox {
-  position: fixed; inset: 0; background: rgba(0,0,0,0.85);
-  display: none; align-items: center; justify-content: center;
-  z-index: 99999; cursor: pointer;
+.adm-main {
+  margin-left: var(--nav-w);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: margin-left 0.26s var(--ease-out-quint);
 }
-#lightbox img { max-width: 90%; max-height: 90%; border-radius: 12px; }
+
+.adm-body {
+  flex: 1;
+  padding: 22px 26px 34px;
+  max-width: 1680px;
+  width: 100%;
+}
+
+@media (max-width: 1023px) {
+  .adm-shell { --nav-w: 292px; }
+  .adm-nav { transform: translateX(-100%); box-shadow: 24px 0 60px -24px rgb(0 0 0 / 0.28); }
+  .adm-nav[data-open="true"] { transform: translateX(0); }
+  .adm-main { margin-left: 0; }
+  .adm-body { padding: 16px 14px 28px; }
+}
+
+/* --------------------------------------------------------------------------
+   6. Tables — shared across every console module
+   -------------------------------------------------------------------------- */
+.adm-table { width: 100%; border-collapse: separate; border-spacing: 0; }
+.adm-table thead th {
+  padding: 11px 14px;
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+  background: var(--surface);
+}
+.adm-table tbody td {
+  padding: 12px 14px;
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+  border-bottom: 1px solid color-mix(in oklab, var(--line) 60%, transparent);
+  vertical-align: middle;
+}
+.adm-table tbody tr:last-child td { border-bottom: 0; }
+.adm-table tbody tr { transition: background 0.12s; }
+.adm-table tbody tr:hover { background: var(--surface-2); }
+.adm-table[data-striped="true"] tbody tr:nth-child(even) {
+  background: color-mix(in oklab, var(--surface-2) 55%, transparent);
+}
+.adm-table[data-striped="true"] tbody tr:hover { background: var(--surface-2); }
+.adm-table th[data-sortable="true"] { cursor: pointer; user-select: none; }
+.adm-table th[data-sortable="true"]:hover { color: var(--ink); }
+
+/* --------------------------------------------------------------------------
+   6b. Console components
+   -------------------------------------------------------------------------- */
+
+/* Pill tab strip — light grey track, white raised pill for the active tab */
+.adm-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.adm-tabs::-webkit-scrollbar { display: none; }
+
+.adm-tab {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.adm-tab:hover { color: var(--ink); }
+.adm-tab[data-active="true"] {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+}
+
+/* Sticky console header strip holding the theme toggle / emergency action */
+.adm-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--topbar-h, 56px);
+  padding: 8px 22px;
+  background: color-mix(in oklab, var(--surface) 78%, transparent);
+  backdrop-filter: blur(14px) saturate(150%);
+  border-bottom: 1px solid var(--line);
+}
+@media (max-width: 1023px) {
+  .adm-topbar { padding: 10px 14px; }
+}
+
+/* Colour-coded room / bed grid.
+   green = free · amber = partly taken · red = full · grey = out of service */
+.adm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(58px, 1fr));
+  gap: 7px;
+}
+.adm-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  aspect-ratio: 1 / 1;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.13s var(--ease-out-quint), box-shadow 0.13s;
+}
+.adm-cell:hover { transform: translateY(-2px); box-shadow: var(--shadow-soft); z-index: 1; }
+.adm-cell small { font-size: 0.5625rem; font-weight: 600; opacity: 0.75; }
+.adm-cell[data-state="free"]  { background: var(--ok-soft);  color: var(--ok);  border-color: color-mix(in oklab, var(--ok) 28%, transparent); }
+.adm-cell[data-state="part"]  { background: var(--warn-soft); color: var(--warn); border-color: color-mix(in oklab, var(--warn) 28%, transparent); }
+.adm-cell[data-state="full"]  { background: var(--bad-soft);  color: var(--bad);  border-color: color-mix(in oklab, var(--bad) 28%, transparent); }
+.adm-cell[data-state="off"]   { background: var(--surface-2); color: var(--faint); border-style: dashed; }
+/* Housekeeping states. A bed can be unoccupied yet unsellable, so condition is
+   its own colour rather than being folded into free/full. */
+.adm-cell[data-state="dirty"] { background: var(--info-soft); color: var(--info); border-color: color-mix(in oklab, var(--info) 28%, transparent); }
+.adm-cell[data-state="strip"] { background: var(--info-soft); color: var(--info); border-color: color-mix(in oklab, var(--info) 28%, transparent); border-style: dashed; }
+.adm-cell[data-state="maint"] { background: var(--warn-soft); color: var(--warn); border-color: color-mix(in oklab, var(--warn) 40%, transparent); border-style: dashed; }
+/* The currently inspected cell, so the grid and the drawer stay in step. */
+.adm-cell[data-selected="true"] { outline: 2px solid var(--ink); outline-offset: 1px; }
+
+/* Month calendar grid for attendance */
+.adm-cal {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+}
+.adm-cal-head {
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+  padding-bottom: 3px;
+}
+.adm-cal-day {
+  aspect-ratio: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.adm-cal-day[data-mark="present"] { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
+.adm-cal-day[data-mark="absent"]  { background: var(--bad-soft); color: var(--bad); border-color: transparent; }
+.adm-cal-day[data-mark="leave"]   { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+.adm-cal-day[data-mark="future"]  { background: transparent; color: var(--faint); border-style: dashed; }
+.adm-cal-day[data-mark="pad"]     { border-color: transparent; background: transparent; }
+
+/* --------------------------------------------------------------------------
+   7. Scrollbars, charts, print
+   -------------------------------------------------------------------------- */
+.thin-scroll { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+.thin-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 99px;
+}
+.thin-scroll::-webkit-scrollbar-track { background: transparent; }
+
+@keyframes nkd-pulse-ring {
+  0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--ok) 55%, transparent); }
+  70% { box-shadow: 0 0 0 8px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+.pulse-dot { animation: nkd-pulse-ring 2.2s infinite; }
+
+@keyframes nkd-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: nkd-marquee 38s linear infinite;
+}
+
+@keyframes nkd-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.rise { animation: nkd-rise 0.5s var(--ease-out-quint) both; }
+
+@media print {
+  .no-print { display: none !important; }
+  .adm-nav, .adm-topbar, .adm-foot { display: none !important; }
+  .adm-main { margin-left: 0 !important; }
+  .adm-body { padding: 0 !important; }
+  .print-sheet {
+    box-shadow: none !important;
+    border: 0 !important;
+    background: #fff !important;
+    color: #000 !important;
+  }
+  body { background: #fff !important; }
+}
+
+/* --------------------------------------------------------------------------
+   8. Console surfaces — metric tiles, panels, attention strip
+
+   These are shell-level primitives rather than page-level Tailwind soup so
+   every module can reach for the same shapes and the console keeps one voice.
+   Colour still only ever carries meaning: the accent hairline on a metric
+   tile is the tone of the number underneath it, nothing decorative.
+   -------------------------------------------------------------------------- */
+
+/* The collapse control swaps its glyph in CSS rather than in React, so the rail
+   can stay out of the component tree entirely. Both halves are written as
+   descendants of <html> so they out-specify Font Awesome, whose own unlayered
+   `.fas { display: inline-block }` arrives from a CDN and would otherwise win
+   on source order alone. */
+:root:not([data-rail="1"]) .adm-rail-in { display: none; }
+:root[data-rail="1"] .adm-rail-out { display: none; }
+
+@layer components {
+  /* Square 36px control — topbar buttons, card affordances */
+  .adm-icon-btn {
+    display: grid;
+    place-items: center;
+    height: 34px;
+    width: 34px;
+    flex: none;
+    border-radius: 9px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 0.8125rem;
+    transition: border-color 0.15s, color 0.15s, background 0.15s;
+  }
+  .adm-icon-btn:hover { border-color: var(--line-strong); color: var(--ink); background: var(--surface-2); }
+
+  /* KPI tile */
+  .adm-metric {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: 13px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    padding: 15px 15px 14px;
+    text-decoration: none;
+    transition: border-color 0.16s, box-shadow 0.2s, transform 0.2s var(--ease-out-quint);
+  }
+  .adm-metric::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: var(--metric-accent, var(--ink));
+  }
+  .adm-metric[data-tone="brand"]  { --metric-accent: var(--ink); }
+  .adm-metric[data-tone="ok"]     { --metric-accent: var(--tile-green); }
+  .adm-metric[data-tone="warn"]   { --metric-accent: var(--tile-amber); }
+  .adm-metric[data-tone="bad"]    { --metric-accent: var(--tile-red); }
+  .adm-metric[data-tone="info"]   { --metric-accent: var(--tile-blue); }
+  .adm-metric[data-tone="violet"] { --metric-accent: var(--tile-purple); }
+  a.adm-metric:hover {
+    border-color: var(--line-strong);
+    box-shadow: var(--shadow-soft);
+    transform: translateY(-2px);
+  }
+  a.adm-metric:hover .adm-metric-go { opacity: 1; transform: none; }
+  .adm-metric-go {
+    opacity: 0;
+    transform: translateX(-3px);
+    transition: opacity 0.16s, transform 0.16s;
+  }
+
+  /* Attention strip — one row per real, actionable condition */
+  .adm-attn {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    padding: 8px 12px;
+    font-size: 0.8125rem;
+    color: var(--ink-2);
+    text-decoration: none;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  a.adm-attn:hover { border-color: var(--line-strong); background: var(--surface-2); }
+  .adm-attn > i:first-child { font-size: 0.75rem; width: 15px; text-align: center; flex: none; }
+  .adm-attn[data-tone="warn"] > i:first-child { color: var(--warn); }
+  .adm-attn[data-tone="bad"]  > i:first-child { color: var(--bad); }
+  .adm-attn[data-tone="info"] > i:first-child { color: var(--info); }
+  .adm-attn[data-tone="ok"]   > i:first-child { color: var(--ok); }
+
+  /* A floor / breakdown row that reads as one unit on hover */
+  .adm-rowline {
+    border-radius: 9px;
+    padding: 8px 10px;
+    margin-inline: -10px;
+    transition: background 0.14s;
+  }
+  .adm-rowline:hover { background: var(--surface-2); }
+
+  /* ---- Module page furniture -------------------------------------------
+     The header band and the tab strip below it are the two things every
+     console module shows before any of its own content, so they are defined
+     once here rather than re-tuned per page. */
+
+  .adm-eyebrow {
+    margin-bottom: 5px;
+    font-size: 0.625rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .adm-pagehead-icon {
+    display: grid;
+    place-items: center;
+    height: 40px;
+    width: 40px;
+    flex: none;
+    margin-top: 2px;
+    border-radius: 11px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.9375rem;
+  }
+
+  /* Tabs stay reachable on a long module page. The negative margin bleeds the
+     bar to the full width of the content column so its underline reads as a
+     rule across the page rather than a floating box, and the backdrop keeps
+     table rows legible as they scroll beneath it. */
+  .adm-tabbar {
+    position: sticky;
+    top: calc(var(--topbar-h, 56px) + 1px);
+    z-index: 30;
+    margin: 0 -26px;
+    padding: 9px 26px;
+    background: color-mix(in oklab, var(--bg) 94%, transparent);
+    backdrop-filter: blur(12px) saturate(140%);
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* A quiet framed block for supporting copy inside a card — the "why this is
+     empty" and "what happens next" notes modules lean on. */
+  .adm-note {
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    padding: 10px 12px;
+    font-size: 0.75rem;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+}
+
+@media (max-width: 1023px) {
+  .adm-tabbar { margin: 0 -14px; padding: 8px 14px; }
+}

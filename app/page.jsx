@@ -121,11 +121,8 @@ export default function NKDBoysHostelWebsite() {
                 {item}
               </button>
             ))}
-            <Link href="/home" className="text-sm font-black text-[#214d3e] hover:text-[#b98254] transition">
-              HEAN Network
-            </Link>
-            <Link href="/admin" className="text-sm font-black text-[#0EA5E9] hover:underline transition">
-              Admin Portal
+            <Link href="/admin" className="text-sm font-black text-[#214d3e] transition hover:text-[#b98254]">
+              Staff Login
             </Link>
           </nav>
           <div className="hidden items-center gap-3 lg:flex">
@@ -155,11 +152,8 @@ export default function NKDBoysHostelWebsite() {
                   {item}
                 </button>
               ))}
-              <Link href="/home" className="rounded-2xl bg-white px-4 py-3 text-left text-sm font-black shadow-sm text-[#214d3e]">
-                HEAN Network Website
-              </Link>
-              <Link href="/admin" className="rounded-2xl bg-[#0EA5E9] text-white px-4 py-3 text-left text-sm font-black shadow-sm">
-                HEAN Admin Dashboard
+              <Link href="/admin" className="rounded-2xl bg-[#214d3e] px-4 py-3 text-left text-sm font-black text-white shadow-sm">
+                Staff Login
               </Link>
             </div>
           </div>
@@ -188,9 +182,6 @@ export default function NKDBoysHostelWebsite() {
             <button onClick={() => scrollToSection("inquiry")} className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-4 text-base font-black text-[#214d3e] shadow-xl shadow-black/5 transition hover:-translate-y-1">
               <Icon type="mail" size={20} /> Send Inquiry
             </button>
-            <Link href="/hostel" className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#214d3e] bg-transparent px-7 py-4 text-base font-black text-[#214d3e] transition hover:bg-[#214d3e] hover:text-white">
-              Dark Mode View
-            </Link>
           </div>
           <div className="mt-10 grid max-w-2xl grid-cols-2 gap-3 sm:grid-cols-4">
             {[
@@ -284,7 +275,7 @@ export default function NKDBoysHostelWebsite() {
             ))}
           </div>
           <div className="mt-10 rounded-[2rem] border border-white/15 bg-white/10 p-6 text-sm font-medium leading-7 text-white/75 backdrop-blur">
-            <span className="font-black text-[#e8d1a4]">Rate note:</span> Certified standards aligned with Hostel Association Nepal guidelines.
+            <span className="font-black text-[#e8d1a4]">Rate note:</span> Rent covers lodging, three daily meals, WiFi, electricity, water and housekeeping. A refundable deposit of one month&apos;s rent applies.
           </div>
         </div>
       </section>
@@ -406,11 +397,13 @@ export default function NKDBoysHostelWebsite() {
 
       <footer className="border-t border-[#214d3e]/10 px-5 py-8 lg:px-8">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 text-sm font-semibold text-[#52635a] md:flex-row md:items-center">
-          <p>© {new Date().getFullYear()} {hostel.name}. All rights reserved.</p>
-          <div className="flex gap-4">
-            <Link href="/home" className="hover:text-[#214d3e]">HEAN Home</Link>
-            <Link href="/admin" className="hover:text-[#214d3e]">Admin Panel</Link>
-            <Link href="/hostel" className="hover:text-[#214d3e]">Dark Mode</Link>
+          <p>© 2026 {hostel.name}. All rights reserved.</p>
+          <div className="flex flex-wrap gap-5">
+            <a href={`tel:${hostel.phone}`} className="hover:text-[#214d3e]">{hostel.phone}</a>
+            <a href={hostel.googleMaps} target="_blank" rel="noreferrer" className="hover:text-[#214d3e]">
+              Find Us
+            </a>
+            <Link href="/admin" className="hover:text-[#214d3e]">Staff Login</Link>
           </div>
         </div>
       </footer>

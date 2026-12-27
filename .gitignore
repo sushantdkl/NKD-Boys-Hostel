@@ -22,3 +22,22 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Next.js
+/.next/
+/.next-dev/
+/out/
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# Prisma generated client
+/lib/generated/
+
+# Local file storage (dev)
+/storage/
+
+# Playwright MCP session artifacts
+.playwright-mcp/
