@@ -1,0 +1,16 @@
+# Engineering risk register
+
+Assessment date 29 December 2026. The owner column names a review discipline. Assign accountable individuals before release. Priority describes release risk. See [SRS work by ID](../srs/requirements-traceability.md) for acceptance scope.
+
+| Risk | Priority and owner | Evidence or constraint | Required action and retest |
+| --- | --- | --- | --- |
+| FR-ORG-005, FR-ORG-006, NFR-SEC-003 | Critical · platform | Indirect links and global queries remain common. A single-property deployment does not establish scoped aggregation. | Keep multi-property disabled. Test duplicate identifiers in isolated databases, jobs, file access and aggregate denials before expansion. |
+| FR-ACC-003, FR-PAY-004, NFR-QA-005 | Critical · finance | Credit and refund arithmetic alone cannot show complete source-to-GL reconciliation. Legacy deposit classification requires review. | Approve account mapping, reconcile liabilities independently, run partial and duplicate posting tests, disallow unexplained discrepancies. |
+| FR-STY-001, FR-STY-006, FR-STY-009 | High · residential | Legacy assignment start is a date. Same-day and historical transfer precision must be evaluated. | Rehearse legacy transfer imports, boundary handoffs, reservations and inspection blocks. Preserve the original source for reconciliation. |
+| FR-RES-006, NFR-SEC-004, NFR-SEC-005 | Critical · privacy | Local files require custody, authorization, quarantine, retention and backup controls across every deployment. | Test denial, revoked access, restored ownership, purpose restrictions and rejected-content handling. Obtain qualified review. |
+| FR-INV-003, FR-INV-004, FR-INV-005 | High · operations | Stored balances plus movement history require a consistent transaction for every writer. Decimal stock and two-place money have different scales. | Race issues and receipts, reconstruct quantity by location, verify unit conversions and reconcile approved valuation. |
+| FR-TXN-002, FR-TXN-004 | High · platform | Individual command keys cannot guarantee all retried workflows or external delivery. | Require a scoped key for every retriable command and durable outbox before enabling providers. Simulate dropped responses. |
+| FR-API-004, NFR-OPS-001, NFR-OPS-002 | High · reporting | Existing lists and deep related reads can materialize large records. Each process has its own database pool. | Measure representative data, plans, memory, query counts and tail latency. Bound sort/filter and paginate on the server. |
+| FR-UX-007, NFR-SEC-010 | High · frontend | Earlier browser runs predate the current changes. | Retest current flows at 360 CSS pixels, keyboard only, zoom, contrast, screen readers and reduced motion. |
+| FR-DAT-001, NFR-QA-002 | Medium · platform | JavaScript service code and handwritten relation metadata can drift from SQL. | Type new boundaries, add negative contract checks and exercise every mapped relation against an upgraded database. |
+| NFR-OPS-004, NFR-OPS-007, NFR-QA-007 | Critical · release | No production custody, complete tenant restore or signed pilot authority follows from local tests. | Rehearse failure, restore files together with relational data and reconcile before switching hosts. |

@@ -1,1 +1,1 @@
-@AGENTS.md
+Read [prompt.md](prompt.md) sections 0 to 0.4 first (project rules, layout and the 7-day plan), then the latest entry in [progress.md](progress.md). The SRS at the repository root is the requirements source. Never edit it.

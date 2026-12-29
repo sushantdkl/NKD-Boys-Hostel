@@ -7,7 +7,7 @@ rejected, and why, so the reasoning is not lost.
 | # | Source | Asked for |
 |---|--------|-----------|
 | A | **Screenshots** of "HotelManager Pro" | Neutral monochrome, near-black primary buttons, light sidebar with count badges, tabbed module pages. *"make admin pannel exact like this"* |
-| B | "Full Build Prompt" | React TS + Express + Prisma + Docker monorepo, hotel modules |
+| B | "Full Build Prompt" | React TS + Express + Docker monorepo, hotel modules |
 | C | "Full UI Prompt" | Blue `#2563EB` primary, `#F8FAFC` canvas, Recharts, Indian names/INR. *"only use it if it enhance my system than before"* |
 | D | "HMS Full Design Prompt" | Teal `#00BFA6` primary, dark mode default **+ light/dark toggle**, top-nav + per-module sidebar, ₹/Aadhaar/+91, multi-step wizards, donut charts |
 
@@ -20,7 +20,7 @@ meaning (KPI tiles, status dots, badges).
 
 Briefs C (blue) and D (teal) were **not** adopted as the primary colour. This
 is a cheap decision to reverse — the whole palette is one token block in
-`app/globals.css` under `[data-scope="admin"]`. Changing `--brand` /
+`src/app/globals.css` under `[data-scope="admin"]`. Changing `--brand` /
 `--brand-hover` / `--brand-ink` there re-themes every page at once.
 
 ## Dark mode — brief D wins
@@ -30,7 +30,7 @@ also light and dark mode button". That supersedes the earlier session
 instruction to remove the dark toggle. Restored:
 
 - `.dark` token blocks for both the public site and the console
-- a pre-paint bootstrap script in `app/layout.jsx` (no flash of wrong theme)
+- a pre-paint bootstrap script in `src/app/layout.jsx` (no flash of wrong theme)
 - `ThemeToggle` in the console header
 
 ## Currency and identity — rejected
@@ -60,9 +60,9 @@ sub-item in the sidebar deep-links to a tab via `?tab=`.
 
 ## Stack — Next.js kept
 
-Brief B asks for a Vite/React-TS frontend + Express/Prisma backend monorepo.
+Brief B asks for a Vite/React-TS frontend + Express backend monorepo.
 Rebuilding that way would discard every working page to ship less UI. Next.js
-App Router already provides versioned route handlers under `app/api/v1/*`, so
+App Router already provides versioned route handlers under `src/app/api/v1/*`, so
 the REST layer lands in the same repo. The PostgreSQL schema, RBAC middleware
 contract and integration surface are documented in `docs/` rather than
 half-implemented.
@@ -72,7 +72,7 @@ half-implemented.
 These were genuine gaps in the previous build and were taken on:
 
 - **Charts** — occupancy trend, revenue bars, collection donuts.
-  Hand-rolled SVG (`components/admin/charts.jsx`) rather than Recharts or
+  Hand-rolled SVG (`src/components/admin/charts.tsx`) rather than Recharts or
   Chart.js: renders in server components, no hydration, print-safe, zero deps.
 - **Colour-coded bed/room grid** — green available, amber partial, red full,
   grey out-of-service.

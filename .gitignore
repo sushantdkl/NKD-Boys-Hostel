@@ -30,14 +30,14 @@ dist-ssr
 
 # Env
 .env
-.env.local
-.env.*.local
-
-# Prisma generated client
-/lib/generated/
+.env.*
+!.env.example
 
 # Local file storage (dev)
 /storage/
 
 # Playwright MCP session artifacts
 .playwright-mcp/
+
+next-env.d.ts
+*.tsbuildinfo

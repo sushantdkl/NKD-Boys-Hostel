@@ -10,13 +10,13 @@ Status keys: `[ ]` not started · `[~]` in progress · `[x]` done
 ## Ground rules
 
 1. **`ready: true` is a filesystem claim.** A nav entry may only be marked ready
-   once `app/admin/<module>/page.jsx` exists *and* its core workflow is wired to
-   the server. Flip it in `lib/nav.js` as the last step of a module, never first.
-2. **No new UI system.** Compose from `components/admin/ui.jsx` and
-   `components/admin/charts.jsx`. Add a primitive only when an existing one
+   once `src/app/admin/<module>/page.jsx` exists *and* its core workflow is wired to
+   the server. Flip it in `src/lib/nav.js` as the last step of a module, never first.
+2. **No new UI system.** Compose from `src/components/admin/ui.jsx` and
+   `src/components/admin/charts.tsx`. Add a primitive only when an existing one
    genuinely cannot express the requirement, and note why in `DESIGN_DECISIONS.md`.
 3. **Business logic never lives in a component.** UI -> server action / route
-   handler -> Zod validation -> domain service -> Prisma transaction -> DB.
+   handler -> Zod validation -> domain service -> PostgreSQL transaction -> DB.
 4. **Money is `Decimal` in the database.** JS floats are for display only.
 5. **Nepal localisation.** NPR / Rs., `+977`, Citizenship / Passport / configurable
    ID, Nepal PAN & 13% VAT, Nepali address structure, AD dates stored with
@@ -32,9 +32,9 @@ Status keys: `[ ]` not started · `[~]` in progress · `[x]` done
 
 - [x] Full repository inspection; existing theme preserved untouched
 - [x] Stale HEAN code identified (tracked in git, absent from working tree)
-- [x] Mock data catalogued (`lib/data/*.js`, 1,247 lines)
+- [x] Mock data catalogued (`src/lib/data/*.js`, 1,247 lines)
 - [x] Every dead href identified and repaired or gated
-- [x] `lib/nav.js` readiness corrected — 12 unbuilt modules no longer claim ready
+- [x] `src/lib/nav.js` readiness corrected — 12 unbuilt modules no longer claim ready
 - [x] Sidebar renders unready modules and tabs as inert, not links
 - [x] Jump palette, alerts, profile menu and footer filtered by route readiness
 - [x] 3 ESLint errors fixed (0 errors remaining)
@@ -47,20 +47,16 @@ Status keys: `[ ]` not started · `[~]` in progress · `[x]` done
 
 ## Phase 1 — Database, auth & server foundation  `[x]`
 
-- [x] Added `prisma` 7.9.1, `@prisma/client`, `@prisma/adapter-pg`, `zod`,
-      `@node-rs/argon2`, `dotenv`, `server-only`, `tsx`; removed unused
-      `chart.js` / `react-chartjs-2`
-- [x] `db:migrate` / `db:seed` / `db:studio` / `db:reset` / `db:verify` /
-      `db:reset-admin` scripts
+- [x] PostgreSQL access through `pg`, with `db:init`, `db:seed`, `db:reset-admin` and `test:db` scripts
 - [x] `.env.example` with `DATABASE_URL`, session secret, storage config
-- [x] Prisma schema — 59 models, 52 enums, FKs, indexes, unique constraints
-- [x] Initial migration `20260825085440_init_hms` (2,434 lines) applied
+- [x] PostgreSQL schema — 59 models, 52 enums, FKs, indexes, unique constraints
+- [x] SQL baseline in `database/schema.sql`
 - [x] Database guardrails: 6 partial unique indexes, 17 CHECK constraints,
       2 append-only triggers
-- [x] `lib/db.js` shared Prisma client with explicit pool + transaction options
-- [x] Zod validation primitives (`lib/validation/common.js`) — Nepal phone,
+- [x] `src/server/db/index.js` shared PostgreSQL client with explicit pool + transaction options
+- [x] Zod validation primitives (`src/lib/validation/common.js`) — Nepal phone,
       PAN, address, decimal-safe money
-- [x] Result envelope + error taxonomy (`lib/server/result.js`), including
+- [x] Result envelope + error taxonomy (`src/server/result.js`), including
       translation of guardrail violations into domain messages
 - [x] Real auth: Argon2id, DB-backed sessions, httpOnly cookie, HMAC'd token
       hash, lockout after 5 failures, forced password change
@@ -77,7 +73,7 @@ Status keys: `[ ]` not started · `[~]` in progress · `[x]` done
 - [x] Edge `proxy.js` bounces cookie-less requests; real check in the layout
 - [x] 18/18 domain invariants verified against the live database
 - [x] Auth flow verified end-to-end in a real browser
-- [x] Retire `lib/data/*.js` as a source of truth — done in Phase 2; moved to
+- [x] Retire `src/lib/data/*.js` as a source of truth — done in Phase 2; moved to
       `docs/reference/legacy-mock-data/`, zero imports remain
 
 ## Phase 2 — Rooms, residents, admission & assignment  `[x]`
@@ -100,10 +96,10 @@ Status keys: `[ ]` not started · `[~]` in progress · `[x]` done
 - [x] Bed transfer preserving placement history
 - [x] Resident detail `Drawer` with stays, placements, invoices, documents
 - [x] Document upload + KYC verify/reject with reasons
-- [x] `lib/server/money.js` — integer-paisa arithmetic, 11 unit tests
+- [x] `src/server/money.js` — integer-paisa arithmetic, 11 unit tests
 - [x] Dashboard rewritten onto the same authoritative queries; no invented
       figures where a module is not yet live
-- [x] `lib/format.js` no longer pins the clock to a fixed date
+- [x] `src/lib/format.js` no longer pins the clock to a fixed date
 - [x] 30/30 admission and checkout invariants verified against the database
 - [x] Whole flow driven end-to-end in a real browser
 - [x] Flipped `rooms` and `residents` nav entries to ready (3/14 modules live)

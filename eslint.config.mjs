@@ -7,11 +7,10 @@ const eslintConfig = defineConfig([
   globalIgnores([
     // Default ignores of eslint-config-next:
     ".next/**",
+    ".next-dev/**",
     "out/**",
     "build/**",
     "next-env.d.ts",
-    // Prisma emits this client; it is not ours to lint or fix.
-    "lib/generated/**",
   ]),
 ]);
 
